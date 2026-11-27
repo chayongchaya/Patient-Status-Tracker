@@ -1,0 +1,36 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // 1. Pure Primitive and Static Validation Helpers
+    function incoming() {
+      return request.resource.data;
+    }
+    
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+    
+    function isValidQueue(data) {
+      return data.keys().hasAll(['patients'])
+        && data.patients is list
+        && (!data.keys().hasAny(['updatedAt']) || data.updatedAt is string);
+    }
+
+    // 2. Queue collection rules (Specific rules go first)
+    match /queues/{queueId} {
+      allow read: if true;
+      allow write: if isValidId(queueId) && isValidQueue(incoming());
+    }
+
+    // 3. Test connection path rules
+    match /test/{testId} {
+      allow read, write: if true;
+    }
+
+    // 4. Global safety net (Always place this at the bottom)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

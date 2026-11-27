@@ -1,0 +1,6 @@
+{
+  "name": "Patient Status Tracker",
+  "description": "ระบบเช็คสถานะคนไข้และเลขนำทางผ่านหน้าจอ kiosk และสมาร์ทโฟน รองรับการแสดงผลทุกดีไวซ์",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

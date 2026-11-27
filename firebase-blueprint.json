@@ -1,0 +1,28 @@
+{
+  "entities": {
+    "Queue": {
+      "title": "Queue",
+      "description": "Hospital patient queue state",
+      "type": "object",
+      "properties": {
+        "patients": {
+          "type": "array",
+          "description": "List of active patients in the queue"
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "ISO timestamp of the last update"
+        }
+      },
+      "required": [
+        "patients"
+      ]
+    }
+  },
+  "firestore": {
+    "/queues/{queueId}": {
+      "schema": "Queue",
+      "description": "Hospital live status queue document"
+    }
+  }
+}
